@@ -65,6 +65,9 @@ changes = [
     ("runs", "if (cost <= best)", "if (cost < best)"),
     ("adaptive", "dp[i] + area + fee < best", "dp[i] + area + fee <= best"),
     ("adaptive", "if (dp[i] + area >= best)", "if (dp[i] + area + fee >= best)"),
+    ("monotone", "first = cut;", "first = j;"),
+    ("monotone", "dp[i] + area + fee < best", "dp[i] + area + fee <= best"),
+    ("monotone", "right(rows[j]) < right(rows[j - 1])", "right(rows[j]) <= right(rows[j - 1])"),
 ]
 
 

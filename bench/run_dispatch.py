@@ -83,8 +83,10 @@ if __name__ == "__main__":
     parser.add_argument("clang", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--retime", action="store_true", help="benchmark the follow-up revision")
+    parser.add_argument("--moving", action="store_true", help="benchmark the monotone extension")
     args = parser.parse_args()
+    target = "moving" if args.moving else "retime" if args.retime else "dispatch"
     args.output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as tmp:
         measure({"gcc": args.gcc.resolve(), "clang": args.clang.resolve()},
-                args.output, inputs(Path(tmp)), "retime" if args.retime else "dispatch")
+                args.output, inputs(Path(tmp)), target)

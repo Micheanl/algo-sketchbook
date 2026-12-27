@@ -1,6 +1,7 @@
 #pragma once
 
 #include <sketch/certificate.hpp>
+#include <sketch/monotone.hpp>
 
 namespace sketch::detail {
 
@@ -37,7 +38,7 @@ inline UploadPlan tiny_plan(DirtyInput rows, std::uint32_t fee) {
     return result;
 }
 
-template <bool tiny = true, bool detect = true>
+template <bool tiny = true, bool detect = true, bool moving = false>
 inline UploadPlan adaptive_plan(DirtyInput rows, std::uint32_t fee) {
     if constexpr (tiny)
         if (rows.size() <= tiny_limit) return tiny_plan(rows, fee);
@@ -54,6 +55,10 @@ inline UploadPlan adaptive_plan(DirtyInput rows, std::uint32_t fee) {
     }
     const bool repeat = check_rows(rows);
     if (certify_separate(rows, fee)) return separate_rows(rows, fee);
+    if constexpr (moving) {
+        if (!repeat && fee > 3)
+            if (auto plan = moving_edges(rows, fee)) return std::move(*plan);
+    }
     auto solve = [&]<bool group> {
         auto ignore = [](auto, auto, auto, auto) {};
         if (fee < 3)

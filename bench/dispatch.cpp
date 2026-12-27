@@ -18,7 +18,7 @@ using Solver = UploadPlan (*)(Input, std::uint32_t);
 template <Options mode> UploadPlan scan(Input rows, std::uint32_t fee) {
     return detail::run_plan<mode>(rows, fee, [](auto, auto, auto, auto) {});
 }
-#ifndef RETIME
+#if !defined(RETIME) && !defined(MOVING)
 UploadPlan relative(Input rows, std::uint32_t fee) {
     return fee == 3 ? detail::relative_runs(rows) : scan<Options{}>(rows, fee);
 }
@@ -101,11 +101,15 @@ void compare(std::string_view name, Batch inputs, std::uint32_t fee, bool counts
                          for (auto& rows : inputs) keep(solver(rows, fee));
                      }};
     };
-#ifdef RETIME
+#if defined(MOVING)
+    measure(name, {trial("grouped_h", scan<Options{.records = false}>), trial("old_r", scan<Options{}>),
+                   trial("before", detail::adaptive_plan<>), trial("release", plan_frontier)});
+#elif defined(RETIME)
     measure(name, {trial("history", plan_uploads), trial("grouped_h", scan<Options{.records = false}>),
                    trial("old_r", scan<Options{}>), trial("frozen", detail::certified_plan),
                    trial("tiny", detail::adaptive_plan<true, false>),
-                   trial("detect", detail::adaptive_plan<false, true>), trial("final", plan_frontier)});
+                   trial("detect", detail::adaptive_plan<false, true>),
+                   trial("final", detail::adaptive_plan<>)});
 #else
     measure(name,
             {trial("history", plan_uploads), trial("grouped_h", scan<Options{.records = false}>),
