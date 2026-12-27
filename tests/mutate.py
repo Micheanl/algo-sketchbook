@@ -68,6 +68,13 @@ changes = [
     ("monotone", "first = cut;", "first = j;"),
     ("monotone", "dp[i] + area + fee < best", "dp[i] + area + fee <= best"),
     ("monotone", "right(rows[j]) < right(rows[j - 1])", "right(rows[j]) <= right(rows[j - 1])"),
+    ("backward", "if (price < best)", "if (price <= best)"),
+    ("backward", "price >= best + fee", "price >= best"),
+    ("backward", "rows[end].y == rows[end - 1].y + 1", "true"),
+    ("swing", "if (candidate < best)", "if (candidate <= best)"),
+    ("swing", "Cost{fee} * 2", "Cost{fee}"),
+    ("swing", "stable ? last : first", "last"),
+    ("swing", "budget < 0", "budget <= 0"),
 ]
 
 

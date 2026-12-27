@@ -31,6 +31,7 @@ struct RunOptions {
     bool flat_tie = false;
     bool equal_space = false;
     bool narrow = false;
+    bool direct = false;
 };
 
 template <bool small, RunOptions options>
@@ -91,14 +92,22 @@ inline UploadPlan scan_runs(std::span<const DirtyRow> rows, std::uint32_t fee, a
                     s.limit = std::min(s.limit, (prefix - s.prefix - 1) >> (gap - 1));
             } else if constexpr (options.narrow) {
                 if (s.limit != width) {
-                    auto remainder = static_cast<std::uint32_t>(prefix - above - 1);
-                    s.limit = std::min(s.limit, width + remainder / static_cast<std::uint32_t>(gap));
+                    if constexpr (options.direct)
+                        s.limit = std::min(s.limit, (prefix - s.prefix - 1) / gap);
+                    else {
+                        auto remainder = static_cast<std::uint32_t>(prefix - above - 1);
+                        s.limit =
+                            std::min(s.limit, width + remainder / static_cast<std::uint32_t>(gap));
+                    }
                 }
             } else {
                 s.limit = std::min(s.limit, (prefix - s.prefix - 1) / gap);
             }
             if constexpr (options.records && !(small && options.short_record)) {
-                if (width == last_width && s.limit <= last_limit) continue;
+                if constexpr (options.direct) {
+                    if (width == last_width && s.limit <= live[kept - 1].limit) continue;
+                } else if (width == last_width && s.limit <= last_limit)
+                    continue;
                 last_width = width;
                 last_limit = s.limit;
             }

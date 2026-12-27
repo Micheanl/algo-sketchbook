@@ -18,7 +18,7 @@ using Solver = UploadPlan (*)(Input, std::uint32_t);
 template <Options mode> UploadPlan scan(Input rows, std::uint32_t fee) {
     return detail::run_plan<mode>(rows, fee, [](auto, auto, auto, auto) {});
 }
-#if !defined(RETIME) && !defined(MOVING)
+#if !defined(RETIME) && !defined(MOVING) && !defined(TURN)
 UploadPlan relative(Input rows, std::uint32_t fee) {
     return fee == 3 ? detail::relative_runs(rows) : scan<Options{}>(rows, fee);
 }
@@ -101,9 +101,17 @@ void compare(std::string_view name, Batch inputs, std::uint32_t fee, bool counts
                          for (auto& rows : inputs) keep(solver(rows, fee));
                      }};
     };
-#if defined(MOVING)
+#if defined(TURN)
+    measure(name, {trial("G", scan<Options{.records = false}>),
+                   trial("prior", detail::adaptive_plan<true, true, true>),
+                   trial("reverse", detail::adaptive_plan<true, true, true, detail::Search::reverse>),
+                   trial("guard", detail::adaptive_plan<true, true, true, detail::Search::guarded>),
+                   trial("direct", detail::adaptive_plan<true, true, true, detail::Search::direct>),
+                   trial("new", plan_frontier)});
+#elif defined(MOVING)
     measure(name, {trial("grouped_h", scan<Options{.records = false}>), trial("old_r", scan<Options{}>),
-                   trial("before", detail::adaptive_plan<>), trial("release", plan_frontier)});
+                   trial("before", detail::adaptive_plan<>),
+                   trial("release", detail::adaptive_plan<true, true, true>)});
 #elif defined(RETIME)
     measure(name, {trial("history", plan_uploads), trial("grouped_h", scan<Options{.records = false}>),
                    trial("old_r", scan<Options{}>), trial("frozen", detail::certified_plan),
@@ -148,6 +156,7 @@ int main(int argc, char** argv) {
         compare("alternating_32", {&rows, 1}, 36 * 32 * 32 * 32, counts);
     }
     std::uint32_t fee = 3;
+    std::size_t pairs = 0;
     for (; i < argc; ++i) {
         std::string_view arg = argv[i];
         if (arg.starts_with("--fee=")) {
@@ -157,8 +166,16 @@ int main(int argc, char** argv) {
                 throw std::invalid_argument("positive fee expected");
             continue;
         }
+        if (arg.starts_with("--pairs=")) {
+            const auto end = arg.data() + arg.size();
+            const auto [ptr, ec] = std::from_chars(arg.data() + 8, end, pairs);
+            if (ec != std::errc{} || ptr != end || !pairs)
+                throw std::invalid_argument("positive pair count expected");
+            continue;
+        }
         const std::filesystem::path path = argv[i];
-        const auto batch = read_frames(path);
+        const auto batch = read_frames(path, pairs);
+        pairs = 0;
         compare(path.stem().string(), batch, fee, counts);
     }
 }
