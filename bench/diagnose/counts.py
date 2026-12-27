@@ -37,3 +37,37 @@ for records in (False, True):
         c["peak"] = max(c["peak"], len(live))
         dp.append(best + 256)
     print("two-sided" if records else "one-sided", dict(c), "cost", dp[-1])
+
+for guard in (False, True):
+    work = Counter()
+    dp = [0]
+    first, last = 0, 0
+    gl = wl = rows[0][1]
+    gr = wr = rows[0][2]
+    for j, (y, l, r) in enumerate(rows):
+        best = dp[j] + r - l
+        cut = j
+        stable = guard and (l >= wl or gl == wl) and (r <= wr or gr == wr)
+        work["stable" if stable else "full"] += 1
+        stop = last if stable else first
+        margin = 256 if stable or not guard else 512
+        wl, wr = l, r
+        i = j
+        while i > stop:
+            i -= 1
+            work["visits"] += 1
+            l = min(l, rows[i][1])
+            r = max(r, rows[i][2])
+            price = dp[i] + (r - l) * (j - i + 1)
+            if price >= best + margin:
+                break
+            if price < best:
+                wl, wr = l, r
+                best, cut = price, i
+        last = cut
+        if stable:
+            gl, gr = min(gl, l), max(gr, r)
+        elif guard:
+            first, gl, gr = i, l, r
+        dp.append(best + 256)
+    print("guard" if guard else "reverse", dict(work), "cost", dp[-1])

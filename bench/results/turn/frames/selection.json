@@ -1,0 +1,93 @@
+[
+  {
+    "name": "commits",
+    "demo": "GitHub Desktop history",
+    "repository": "desktop/desktop",
+    "revision": "c946f77afcd5a98804cf5ec18c713b106da5f3f7",
+    "license": "MIT",
+    "license_url": "https://github.com/desktop/desktop/blob/c946f77afcd5a98804cf5ec18c713b106da5f3f7/LICENSE",
+    "context": "https://github.com/desktop/desktop/blob/c946f77afcd5a98804cf5ec18c713b106da5f3f7/docs/learn-more/unreachable-commits.md",
+    "source": "https://github.com/desktop/desktop/blob/c946f77afcd5a98804cf5ec18c713b106da5f3f7/docs/assets/unreachable-commits-demo.gif",
+    "url": "https://raw.githubusercontent.com/desktop/desktop/c946f77afcd5a98804cf5ec18c713b106da5f3f7/docs/assets/unreachable-commits-demo.gif",
+    "api": "https://api.github.com/repos/desktop/desktop/contents/docs/assets/unreachable-commits-demo.gif?ref=c946f77afcd5a98804cf5ec18c713b106da5f3f7",
+    "sha256": "8a85c1f58b2380b79ce25293d401a9287078528b66b065031e123f5ae017b489"
+  },
+  {
+    "name": "actions",
+    "demo": "VS Code quick fixes",
+    "repository": "microsoft/vscode-extension-samples",
+    "revision": "ea85cf9019d7d777b666445e6988a712096e0cd9",
+    "license": "MIT",
+    "license_url": "https://github.com/microsoft/vscode-extension-samples/blob/ea85cf9019d7d777b666445e6988a712096e0cd9/LICENSE",
+    "context": "https://github.com/microsoft/vscode-extension-samples/blob/ea85cf9019d7d777b666445e6988a712096e0cd9/code-actions-sample/README.md",
+    "source": "https://github.com/microsoft/vscode-extension-samples/blob/ea85cf9019d7d777b666445e6988a712096e0cd9/code-actions-sample/example.gif",
+    "url": "https://raw.githubusercontent.com/microsoft/vscode-extension-samples/ea85cf9019d7d777b666445e6988a712096e0cd9/code-actions-sample/example.gif",
+    "api": "https://api.github.com/repos/microsoft/vscode-extension-samples/contents/code-actions-sample/example.gif?ref=ea85cf9019d7d777b666445e6988a712096e0cd9",
+    "sha256": "f6ea401f8d73b7d78d392c999dc5feeb3d61d04b3aea396a33c603d3d1cae386"
+  },
+  {
+    "name": "scroll",
+    "demo": "Textual smooth scrolling",
+    "repository": "Textualize/textual",
+    "revision": "f69e7d783f28bea326823a6a8d03ac7c2f4e6a18",
+    "license": "MIT",
+    "license_url": "https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/LICENSE",
+    "context": "https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/docs/blog/posts/smooth-scrolling.md",
+    "source": "https://github.com/Textualize/textual/blob/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/docs/blog/images/smooth-scroll/smooth-scroll.gif",
+    "url": "https://raw.githubusercontent.com/Textualize/textual/f69e7d783f28bea326823a6a8d03ac7c2f4e6a18/docs/blog/images/smooth-scroll/smooth-scroll.gif",
+    "api": "https://api.github.com/repos/Textualize/textual/contents/docs/blog/images/smooth-scroll/smooth-scroll.gif?ref=f69e7d783f28bea326823a6a8d03ac7c2f4e6a18",
+    "sha256": "2a56839c927245008b4791bf923807b6dd4604e728d350bb1cbf62f22ea589a6"
+  },
+  {
+    "name": "list",
+    "demo": "Android RecyclerView animations",
+    "repository": "wasabeef/recyclerview-animators",
+    "revision": "6c5c7748e86f43d3d03f7b3122f473e1fd807681",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/wasabeef/recyclerview-animators/blob/6c5c7748e86f43d3d03f7b3122f473e1fd807681/LICENSE",
+    "context": "https://github.com/wasabeef/recyclerview-animators/blob/6c5c7748e86f43d3d03f7b3122f473e1fd807681/README.md",
+    "source": "https://github.com/wasabeef/recyclerview-animators/blob/6c5c7748e86f43d3d03f7b3122f473e1fd807681/art/demo.gif",
+    "url": "https://raw.githubusercontent.com/wasabeef/recyclerview-animators/6c5c7748e86f43d3d03f7b3122f473e1fd807681/art/demo.gif",
+    "api": "https://api.github.com/repos/wasabeef/recyclerview-animators/contents/art/demo.gif?ref=6c5c7748e86f43d3d03f7b3122f473e1fd807681",
+    "sha256": "1a89ef5028bd418c72c01ded80b10a2ecfd10f75fb64595ed88e68f476a8dd4c"
+  },
+  {
+    "name": "modal",
+    "demo": "React Native Navigation modal",
+    "repository": "wix/react-native-navigation",
+    "revision": "f5ab5e81293ed96e8849c29744e583c21fb1c865",
+    "license": "MIT",
+    "license_url": "https://github.com/wix/react-native-navigation/blob/f5ab5e81293ed96e8849c29744e583c21fb1c865/LICENSE",
+    "context": "https://github.com/wix/react-native-navigation/blob/f5ab5e81293ed96e8849c29744e583c21fb1c865/website/docs/docs/docs-modal.mdx",
+    "source": "https://github.com/wix/react-native-navigation/blob/f5ab5e81293ed96e8849c29744e583c21fb1c865/website/static/img/modal_android.gif",
+    "url": "https://raw.githubusercontent.com/wix/react-native-navigation/f5ab5e81293ed96e8849c29744e583c21fb1c865/website/static/img/modal_android.gif",
+    "api": "https://api.github.com/repos/wix/react-native-navigation/contents/website/static/img/modal_android.gif?ref=f5ab5e81293ed96e8849c29744e583c21fb1c865",
+    "sha256": "d811d5b6fd03fda2e02484795068322b6eeb1f5dafaddbef5c47a73520b3ef15"
+  },
+  {
+    "name": "brush",
+    "demo": "VChart scatterplot zoom",
+    "repository": "VisActor/VChart",
+    "revision": "8b122f0a20b7d47345d8c5b50414bc8357d04d44",
+    "license": "MIT",
+    "license_url": "https://github.com/VisActor/VChart/blob/8b122f0a20b7d47345d8c5b50414bc8357d04d44/LICENSE",
+    "context": "https://github.com/VisActor/VChart/blob/8b122f0a20b7d47345d8c5b50414bc8357d04d44/docs/assets/examples/en/brush/brush-datazoom.md",
+    "source": "https://github.com/VisActor/VChart/blob/8b122f0a20b7d47345d8c5b50414bc8357d04d44/docs/public/vchart/preview/brush-datazoom_1.10.0.gif",
+    "url": "https://raw.githubusercontent.com/VisActor/VChart/8b122f0a20b7d47345d8c5b50414bc8357d04d44/docs/public/vchart/preview/brush-datazoom_1.10.0.gif",
+    "api": "https://api.github.com/repos/VisActor/VChart/contents/docs/public/vchart/preview/brush-datazoom_1.10.0.gif?ref=8b122f0a20b7d47345d8c5b50414bc8357d04d44",
+    "sha256": "55f7da42a513f5845a37be532279a0e6d5529593ca269bccaba91f47a364ee55"
+  },
+  {
+    "name": "calendar",
+    "demo": "TOAST UI Calendar event popup",
+    "repository": "nhn/tui.calendar",
+    "revision": "b53e765e8d896ab7c63d9b9b9515904119a72f46",
+    "license": "MIT",
+    "license_url": "https://github.com/nhn/tui.calendar/blob/b53e765e8d896ab7c63d9b9b9515904119a72f46/LICENSE",
+    "context": "https://github.com/nhn/tui.calendar/blob/b53e765e8d896ab7c63d9b9b9515904119a72f46/docs/en/apis/calendar.md",
+    "source": "https://github.com/nhn/tui.calendar/blob/b53e765e8d896ab7c63d9b9b9515904119a72f46/docs/assets/before-update-event-1.gif",
+    "url": "https://raw.githubusercontent.com/nhn/tui.calendar/b53e765e8d896ab7c63d9b9b9515904119a72f46/docs/assets/before-update-event-1.gif",
+    "api": "https://api.github.com/repos/nhn/tui.calendar/contents/docs/assets/before-update-event-1.gif?ref=b53e765e8d896ab7c63d9b9b9515904119a72f46",
+    "sha256": "aa70973c2d46bdd345a235080225bf9940fa56e4d4c39af8ba772547420a8dd4"
+  }
+]
