@@ -8,7 +8,7 @@
 using namespace sketch::detail;
 
 int main(int argc, char** argv) {
-    CHECK(argc == 4);
+    CHECK(argc == 5);
     const auto pairs = static_cast<unsigned>(std::stoul(argv[1]));
     const auto fee = static_cast<unsigned>(std::stoul(argv[2]));
     const auto batch = replay::read_frames(argv[3], pairs);
@@ -26,7 +26,8 @@ int main(int argc, char** argv) {
             ++tiny;
             continue;
         }
-        if (fee <= 12 && early_repeat(rows)) {
+        if (std::string_view(argv[4]) == "first" ? try_grouped<Search::grouped>(rows, fee)
+                                                 : try_grouped<Search::release>(rows, fee)) {
             ++attempts;
             if (auto p = backward_runs(rows, fee)) {
                 CHECK(*p == expected);

@@ -101,13 +101,18 @@ void compare(std::string_view name, Batch inputs, std::uint32_t fee, bool counts
                          for (auto& rows : inputs) keep(solver(rows, fee));
                      }};
     };
-#if defined(TURN)
+#if defined(CONFIRM)
+    measure(name, {trial("G", scan<Options{.records = false}>),
+                   trial("prior", detail::adaptive_plan<true, true, true>),
+                   trial("first", detail::adaptive_plan<true, true, true, detail::Search::grouped>),
+                   trial("new", plan_frontier)});
+#elif defined(TURN)
     measure(name, {trial("G", scan<Options{.records = false}>),
                    trial("prior", detail::adaptive_plan<true, true, true>),
                    trial("reverse", detail::adaptive_plan<true, true, true, detail::Search::reverse>),
                    trial("guard", detail::adaptive_plan<true, true, true, detail::Search::guarded>),
                    trial("direct", detail::adaptive_plan<true, true, true, detail::Search::direct>),
-                   trial("new", plan_frontier)});
+                   trial("new", detail::adaptive_plan<true, true, true, detail::Search::grouped>)});
 #elif defined(MOVING)
     measure(name, {trial("grouped_h", scan<Options{.records = false}>), trial("old_r", scan<Options{}>),
                    trial("before", detail::adaptive_plan<>),

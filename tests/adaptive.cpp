@@ -9,6 +9,8 @@ using Rows = std::vector<DirtyRow>;
 static void verify(const Rows& rows, std::uint32_t fee) {
     auto full = baseline::quadratic(rows, fee);
     CHECK(plan_frontier(rows, fee) == full);
+    CHECK(detail::adaptive_plan<true, true, true, detail::Search::grouped>(rows, fee) == full);
+    CHECK(detail::adaptive_plan<true, true, true, detail::Search::direct>(rows, fee) == full);
     CHECK(detail::adaptive_plan<true, false>(rows, fee) == full);
     CHECK(detail::adaptive_plan<false, true>(rows, fee) == full);
     CHECK(detail::certified_plan(rows, fee) == full);
@@ -16,6 +18,10 @@ static void verify(const Rows& rows, std::uint32_t fee) {
 }
 
 int main() {
+    Rows repeated(32, {0, 0, 8});
+    for (int i = 0; i < 32; ++i) repeated[static_cast<unsigned>(i)].y = i;
+    CHECK(detail::try_grouped<detail::Search::release>(repeated, 3));
+    CHECK(!detail::try_grouped<detail::Search::release>(repeated, 4));
     std::mt19937 rng(488);
     for (int len : {1, 2, 4, 7, 12, 23, 24, 25, 26, 50, 101}) {
         for (int trial = 0; trial < 48; ++trial) {

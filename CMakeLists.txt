@@ -58,6 +58,11 @@ target_link_libraries(graphics_trials PRIVATE sketch)
 set_property(TARGET graphics_trials PROPERTY INTERPROCEDURAL_OPTIMIZATION OFF)
 
 foreach(metric time heap)
+    add_executable(confirm_${metric} EXCLUDE_FROM_ALL bench/dispatch.cpp bench/${metric}.cpp)
+    target_compile_definitions(confirm_${metric} PRIVATE TURN CONFIRM)
+    target_link_libraries(confirm_${metric} PRIVATE sketch)
+    set_property(TARGET confirm_${metric} PROPERTY INTERPROCEDURAL_OPTIMIZATION OFF)
+
     add_executable(turn_${metric} EXCLUDE_FROM_ALL bench/dispatch.cpp bench/${metric}.cpp)
     target_compile_definitions(turn_${metric} PRIVATE TURN)
     target_link_libraries(turn_${metric} PRIVATE sketch)

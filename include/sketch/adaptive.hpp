@@ -40,7 +40,19 @@ inline UploadPlan tiny_plan(DirtyInput rows, std::uint32_t fee) {
     return result;
 }
 
-enum class Search { prior, reverse, guarded, direct, grouped };
+enum class Search { prior, reverse, guarded, direct, grouped, release };
+
+#if defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__)
+inline constexpr bool prefer_direct_cap = true;
+#else
+inline constexpr bool prefer_direct_cap = false;
+#endif
+
+template <Search mode> inline bool try_grouped(DirtyInput rows, std::uint32_t fee) {
+    if constexpr (mode == Search::release) return fee <= 3 && early_repeat(rows);
+    if constexpr (mode == Search::grouped) return fee <= 12 && early_repeat(rows);
+    return false;
+}
 
 template <bool tiny = true, bool detect = true, bool moving = false, Search mode = Search::prior>
 inline UploadPlan adaptive_plan(DirtyInput rows, std::uint32_t fee) {
@@ -51,9 +63,8 @@ inline UploadPlan adaptive_plan(DirtyInput rows, std::uint32_t fee) {
         check_rows(rows);
         return separate_rows(rows);
     }
-    if constexpr (mode == Search::grouped)
-        if (fee <= 12 && early_repeat(rows))
-            if (auto plan = backward_runs(rows, fee)) return std::move(*plan);
+    if (try_grouped<mode>(rows, fee))
+        if (auto plan = backward_runs(rows, fee)) return std::move(*plan);
     if (auto plan = translated(rows, fee)) return std::move(*plan);
     if (fee == 3) {
         if (auto plan = short_plan(rows)) return std::move(*plan);
@@ -79,7 +90,9 @@ inline UploadPlan adaptive_plan(DirtyInput rows, std::uint32_t fee) {
             return scan_runs<false, RunOptions{.group = group,
                                                .flat_tie = true,
                                                .narrow = true,
-                                               .direct = mode == Search::direct}>(rows, fee, ignore);
+                                               .direct = mode == Search::direct ||
+                                                         (mode == Search::release &&
+                                                          prefer_direct_cap)}>(rows, fee, ignore);
         return scan_runs<false, RunOptions{.group = group, .flat_tie = true}>(rows, fee, ignore);
     };
     return repeat ? solve.template operator()<true>() : solve.template operator()<false>();

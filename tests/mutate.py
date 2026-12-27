@@ -68,6 +68,7 @@ changes = [
     ("monotone", "first = cut;", "first = j;"),
     ("monotone", "dp[i] + area + fee < best", "dp[i] + area + fee <= best"),
     ("monotone", "right(rows[j]) < right(rows[j - 1])", "right(rows[j]) <= right(rows[j - 1])"),
+    ("adaptive", "fee <= 3 && early_repeat", "fee < 3 && early_repeat"),
     ("backward", "if (price < best)", "if (price <= best)"),
     ("backward", "price >= best + fee", "price >= best"),
     ("backward", "rows[end].y == rows[end - 1].y + 1", "true"),

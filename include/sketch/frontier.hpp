@@ -78,7 +78,7 @@ inline UploadPlan frontier_plan(std::span<const DirtyRow> rows, std::uint32_t fe
 namespace sketch {
 
 inline UploadPlan plan_frontier(std::span<const DirtyRow> rows, std::uint32_t fee) {
-    return detail::adaptive_plan<true, true, true, detail::Search::grouped>(rows, fee);
+    return detail::adaptive_plan<true, true, true, detail::Search::release>(rows, fee);
 }
 
 }

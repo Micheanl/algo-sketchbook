@@ -50,6 +50,10 @@ int main() {
             y += static_cast<int>(random() % 3);
         }
         CHECK(early_repeat(rows));
+        CHECK(try_grouped<Search::grouped>(rows, 12));
+        CHECK(!try_grouped<Search::release>(rows, 12));
+        CHECK(try_grouped<Search::release>(rows, 3));
+        CHECK(!try_grouped<Search::release>(rows, 4));
         for (unsigned fee : {1u, 3u, 12u, 255u, 256u, 257u, UINT32_MAX}) verify(rows, fee);
     }
     rows.clear();

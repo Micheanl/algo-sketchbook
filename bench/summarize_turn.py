@@ -7,9 +7,9 @@ from pathlib import Path
 from statistics import median
 from zipfile import ZipFile
 
-from run_turn import base, blind_seeds, target_seeds
+from run_turn import base, blind_seeds, target_seeds, followup
 
-methods = ["G", "prior", "direct", "reverse", "guard", "new"]
+first_methods = ["G", "prior", "direct", "reverse", "guard", "new"]
 
 
 def read(root, name):
@@ -22,10 +22,11 @@ def read(root, name):
 
 
 def cohorts(study):
-    if study == "target":
+    if study in ("target", "check"):
         return {"shuttle_f256": ["shuttle_f256"]}, target_seeds
-    if study == "blind":
-        clips = json.loads((base / "frames/sources.json").read_text())["clips"]
+    if study in ("blind", "repeat", "confirm"):
+        folder = "replica" if study=="confirm" else "frames"
+        clips = json.loads((base / folder / "sources.json").read_text())["clips"]
         return {f"frames_{fee}": [f"{c['name']}_f{fee}" for c in clips]
                 for fee in (3, 12, 256)}, blind_seeds
     known = list(read(base.parent / "dispatch", "counts.csv"))[8:]
@@ -36,9 +37,10 @@ def cohorts(study):
 
 
 def results(root, study, cc):
+    methods = ["G", "prior", "first", "new"] if study in followup else first_methods
     groups, seeds = cohorts(study)
     items = [s for names in groups.values() for s in names]
-    if len(set(items)) != {"blind": 21, "known": 50, "target": 1}[study]:
+    if len(set(items)) != {"blind": 21, "known": 50, "target": 1, "check": 1, "repeat": 21, "confirm": 12}[study]:
         raise ValueError("missing cases")
     stem = f"{study}/{cc}"
     heap = {(r["input"], r["method"]): int(r["peak_bytes"])
@@ -76,6 +78,6 @@ if __name__ == "__main__":
     out.writerow(["study", "compiler", "input", "method", "us", "peak_bytes",
                   "G_ratio", "G_min", "G_max", "G_wins", "prior_ratio", "prior_min",
                   "prior_max", "prior_wins"])
-    for study in ("target", "blind", "known"):
+    for study in ("target", "blind", "known", *followup):
         for cc in ("gcc", "clang"):
             out.writerows(results(Path(sys.argv[1]) if len(sys.argv) > 1 else base, study, cc))

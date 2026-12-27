@@ -25,14 +25,22 @@ def check(data, digest):
         raise ValueError("input digest mismatch")
 
 
-def blind(folder, archive):
-    for name, digest in digests.items():
+replica = {
+    "frames.zip": "36fec318d2c4882a87cea3a7503a771bf32b12e2e67690eb9a4c4eb5447dd5c7",
+    "sources.json": "e4f82eb31c9a7803565860c60e8bd5abce9492cf44e5bf81f6bebb4da885d441",
+    "selection.json": "89b48b02f281ff9b098a3c6c71fb08ecf1a282a85ebd42108d47c07b60022da8",
+}
+followup = ("confirm", "repeat", "check")
+
+
+def blind(folder, archive, is_replica=False):
+    for name, digest in (replica if is_replica else digests).items():
         check((archive / name).read_bytes(), digest)
     clips = json.loads((archive / "sources.json").read_text())["clips"]
     cases = []
     with ZipFile(archive / "frames.zip") as z:
-        if len(clips) != 7 or len(z.namelist()) != 7:
-            raise ValueError("expected seven clips")
+        if len(clips) != (4 if is_replica else 7) or len(z.namelist()) != len(clips):
+            raise ValueError("unexpected number of clips")
         for clip in clips:
             name = clip["name"]
             data = z.read(name + ".txt")
@@ -68,12 +76,13 @@ def flags(cases):
 
 
 def measure(builds, out, cases, seeds):
+    target = "confirm" if out.name in followup else "turn"
     names = {path.stem for _, _, path in cases}
     if len(names) != len(cases):
         raise ValueError("duplicate input")
     out.mkdir(parents=True, exist_ok=True)
     for label, build in builds.items():
-        raw = run(build / "turn_heap", list(flags(cases)))
+        raw = run(build / (target + "_heap"), list(flags(cases)))
         if {r["input"] for r in csv.DictReader(io.StringIO(raw))} != names:
             raise ValueError("missing plans")
         (out / f"{label}-heap.csv").write_text(raw)
@@ -82,7 +91,7 @@ def measure(builds, out, cases, seeds):
         args = list(flags(cases[shift:] + cases[:shift]))
         for label in list(builds)[::1 if i % 2 == 0 else -1]:
             print(out.name, label, seed, flush=True)
-            raw = run(builds[label] / "turn_time", args, seed)
+            raw = run(builds[label] / (target + "_time"), args, seed)
             with (out / f"{label}-time.csv").open("a" if i else "w", newline="") as file:
                 reader = csv.reader(io.StringIO(raw))
                 writer = csv.writer(file, lineterminator="\n")
@@ -98,18 +107,20 @@ if __name__ == "__main__":
     parser.add_argument("gcc", type=Path)
     parser.add_argument("clang", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--study", choices=["target", "known", "blind"], required=True)
-    parser.add_argument("--archive", type=Path, default=base / "frames")
+    parser.add_argument("--study", choices=["target", "known", "blind", *followup], required=True)
+    parser.add_argument("--archive", type=Path)
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        if args.study == "blind":
-            cases = blind(folder, args.archive)
+        if args.study in ("blind", "confirm", "repeat"):
+            confirm = args.study == "confirm"
+            archive = args.archive or base / ("replica" if confirm else "frames")
+            cases = blind(folder, archive, confirm)
             seeds = blind_seeds
         else:
             cases = [(fee, 0, path) for fee, path in inputs(folder)]
             seeds = blind_seeds[:3]
-            if args.study == "target":
+            if args.study in ("target", "check"):
                 cases = [case for case in cases if case[2].stem == "shuttle_f256"]
                 seeds = target_seeds
         measure({"gcc": args.gcc.resolve(), "clang": args.clang.resolve()},
