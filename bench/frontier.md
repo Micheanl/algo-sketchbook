@@ -1,5 +1,7 @@
 # Ordered update experiments
 
+This page records the earlier two-pass version. See [run optimization](replay.md) for the new implementation, later frames and independent projects. The original `frontier_time` target still times the old solver for comparison.
+
 [Chinese manuscript](../paper/ordered-updates.pdf) · [English manuscript](../paper/ordered-updates-en.pdf) · [Inputs and provenance](results/frames.md)
 
 There are 18 constructed inputs and four sets of replayed UI changes. Each solver returns the same cost **and the same cuts** on every frame before timing starts. Only the amount of work differs. The data and implementation are pinned at [329d974](https://github.com/Micheanl/algo-sketchbook/tree/329d974ad243392caaa3cafa7386d228c35bd39b).

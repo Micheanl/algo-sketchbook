@@ -34,4 +34,8 @@ For each remaining start keep the largest integer width at which it beats every 
 
 At F = 3 the original planner can retain seven starts and this version at most four. Both bounds are attainable. The new rule is exact for which old starts can win after some nonempty continuation on an unrestricted integer grid. On a finite canvas it may keep extras, but it still returns the correct optimal partition. The number of retained starts is not a lower bound on the memory needed by every solver.
 
+The public planner now computes the same solution [one run at a time](../include/sketch/runs.hpp). The next genuine cut subsumes the earlier virtual cut. It can defer that comparison until the following run. A fifth slot holds the new provisional start at fee three. Only the four logical survivors are covered by the tight bound. A zero fee always returns one start per row.
+
+A run requires equal left and right edges **and** consecutive y coordinates. At a positive fee a cut between duplicates can be moved to reduce area, remove a rectangle or choose a later tie. This rule also benefits one-sided pruning. See the [paired benchmarks](../bench/replay.md) and [prefix checks](../tests/runs.cpp).
+
 The [state checks](../tests/frontier.cpp) compare all retained indices and width limits against a direct evaluation. [A second test](../tests/witness.cpp) constructs a different future for every retained start. See the [experiments](../bench/frontier.md), [literature review](literature.md) and [English paper](../paper/ordered-updates-en.pdf).

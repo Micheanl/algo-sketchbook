@@ -37,6 +37,10 @@ if(BUILD_TESTING)
     sketch_test(runs)
 endif()
 
+add_executable(schedule_time EXCLUDE_FROM_ALL bench/schedule.cpp bench/time.cpp)
+target_link_libraries(schedule_time PRIVATE sketch)
+set_property(TARGET schedule_time PROPERTY INTERPROCEDURAL_OPTIMIZATION OFF)
+
 add_executable(upload_stats EXCLUDE_FROM_ALL bench/upload_stats.cpp)
 target_link_libraries(upload_stats PRIVATE sketch)
 
