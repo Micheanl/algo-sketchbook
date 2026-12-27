@@ -1,34 +1,21 @@
 #include "frames.hpp"
+#include "trace.hpp"
 #include "stairs.hpp"
 #include "measure.hpp"
 #include "../tests/check.hpp"
 #include <sketch/frontier.hpp>
 
 #include <filesystem>
-#include <fstream>
 #include <iostream>
 #include <string>
 #include <type_traits>
 
 namespace {
 
-using Rows = std::vector<sketch::DirtyRow>;
-using Batch = std::span<const Rows>;
+using namespace replay;
 
-std::vector<Rows> read_frames(const std::filesystem::path& file) {
-    std::ifstream input(file);
-    std::vector<Rows> batch;
-    int previous = -1, id;
-    while (input >> id) {
-        sketch::DirtyRow row{};
-        if (id < 0 || id < previous || !(input >> row.y >> row.left >> row.right))
-            throw std::invalid_argument("invalid frame trace");
-        if (previous != id) batch.emplace_back();
-        batch.back().push_back(row);
-        previous = id;
-    }
-    if (!input.eof() || batch.empty()) throw std::invalid_argument("unreadable or empty frame trace");
-    return batch;
+auto original_frontier(std::span<const sketch::DirtyRow> rows, std::uint32_t fee) {
+    return sketch::detail::frontier_plan(rows, fee, [](auto, auto) {});
 }
 
 auto boundary(const Rows& rows, std::uint32_t fee) {
@@ -43,6 +30,7 @@ void compare(std::string_view name, Batch inputs, std::uint32_t fee, bool counts
         CHECK(plan == baseline::latest(rows, fee));
         CHECK(plan == sketch::plan_uploads(rows, fee));
         CHECK(plan == boundary(rows, fee));
+        CHECK(plan == original_frontier(rows, fee));
         CHECK(plan == sketch::plan_frontier(rows, fee));
     }
 
@@ -97,7 +85,7 @@ void compare(std::string_view name, Batch inputs, std::uint32_t fee, bool counts
                    {"latest", [&] { batch(baseline::latest); }},
                    {"history", [&] { batch(sketch::plan_uploads); }},
                    {"boundary", [&] { batch(boundary); }},
-                   {"frontier", [&] { batch(sketch::plan_frontier); }}});
+                   {"frontier", [&] { batch(original_frontier); }}});
 }
 
 }

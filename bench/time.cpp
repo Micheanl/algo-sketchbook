@@ -2,9 +2,11 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <iostream>
 #include <numeric>
 #include <random>
+#include <string>
 #include <vector>
 
 void observe(const void*) {}
@@ -27,7 +29,8 @@ void measure(std::string_view input, std::initializer_list<Trial> trials) {
     }
 
     // 轮流跑，免得同一个版本老是碰上刚开始那几秒的高频。
-    std::mt19937 random(981);
+    const auto seed = std::getenv("SKETCH_SEED");
+    std::mt19937 random(seed ? static_cast<unsigned>(std::stoul(seed)) : 981u);
     for (int round = 1; round <= 11; ++round) {
         std::ranges::shuffle(order, random);
         for (auto i : order) {

@@ -42,6 +42,12 @@ changes = [
     ("frontier", "(best - s.prefix - 1)", "(best - s.prefix)"),
     ("frontier", "if (y != rows[j - 1].y + 1)", "if (false)"),
     ("frontier", "s.limit < width", "s.limit <= width"),
+    ("runs", "if (!fee) return separate_rows(rows);", ""),
+    ("runs", "rows[end].y == rows[end - 1].y + 1 &&", ""),
+    ("runs", "s.limit <= last_limit", "s.limit < last_limit"),
+    ("runs", "if (gap >= 3)", "if (gap >= 2)"),
+    ("runs", "cost == best && s.index > cut", "cost == best && s.index < cut"),
+    ("runs", "above + width * length", "above + width"),
 ]
 
 

@@ -34,6 +34,7 @@ if(BUILD_TESTING)
     sketch_test(upload)
     sketch_test(frontier)
     sketch_test(witness)
+    sketch_test(runs)
 endif()
 
 add_executable(upload_stats EXCLUDE_FROM_ALL bench/upload_stats.cpp)
@@ -46,6 +47,10 @@ target_link_libraries(graphics_trials PRIVATE sketch)
 set_property(TARGET graphics_trials PROPERTY INTERPROCEDURAL_OPTIMIZATION OFF)
 
 foreach(metric time heap)
+    add_executable(replay_${metric} EXCLUDE_FROM_ALL bench/replay.cpp bench/${metric}.cpp)
+    target_link_libraries(replay_${metric} PRIVATE sketch)
+    set_property(TARGET replay_${metric} PROPERTY INTERPROCEDURAL_OPTIMIZATION OFF)
+
     add_executable(frontier_${metric} EXCLUDE_FROM_ALL bench/frontier.cpp bench/${metric}.cpp)
     target_link_libraries(frontier_${metric} PRIVATE sketch)
     set_property(TARGET frontier_${metric} PROPERTY INTERPROCEDURAL_OPTIMIZATION OFF)
