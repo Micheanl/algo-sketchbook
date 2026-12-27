@@ -71,13 +71,14 @@ void compare(std::string_view name, Batch inputs, std::uint32_t fee, bool counts
                          for (auto& rows : inputs) keep(solve(rows, fee));
                      }};
     };
-    measure(name, {trial("history", plan_uploads), trial("eager", eager<>),
-                   trial("eager_fixed", eager<true>), trial("eager_shift", eager<false, true>),
-                   trial("deferred", scan<Options{.group = false, .stack = false}>),
-                   trial("grouped", scan<Options{.stack = false}>),
-                   trial("fixed", scan<Options{.divide = true}>),
-                   trial("no_runs", scan<Options{.group = false}>),
-                   trial("grouped_h", scan<Options{.records = false}>), trial("fast", plan_frontier)});
+    measure(name,
+            {trial("history", plan_uploads), trial("eager", eager<>), trial("eager_fixed", eager<true>),
+             trial("eager_shift", eager<false, true>),
+             trial("deferred", scan<Options{.group = false, .stack = false}>),
+             trial("grouped", scan<Options{.stack = false}>),
+             trial("fixed", scan<Options{.divide = true}>),
+             trial("no_runs", scan<Options{.group = false}>),
+             trial("grouped_h", scan<Options{.records = false}>), trial("fast", scan<Options{}>)});
 }
 }
 

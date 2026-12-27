@@ -48,6 +48,21 @@ changes = [
     ("runs", "if (gap >= 3)", "if (gap >= 2)"),
     ("runs", "cost == best && s.index > cut", "cost == best && s.index < cut"),
     ("runs", "above + width * length", "above + width"),
+    ("regular", "cost(mid) < cost(mid + 1)", "cost(mid) <= cost(mid + 1)"),
+    ("regular", "std::min(i, extra)", "std::min(i / 2, extra)"),
+    ("regular", "deficit + static_cast", "static_cast"),
+    ("regular", "if (deficit > span", "if (deficit >= span"),
+    ("certificate", "if (saving > 0)", "if (saving > 1)"),
+    ("certificate", "three + 3 < added", "three + 6 < added"),
+    ("certificate", "four < added + d3", "four < added"),
+    ("certificate", "delta < w + 3", "delta <= w + 3"),
+    ("certificate", "return separate_rows(rows, fee);", "return separate_rows(rows);"),
+    ("relative", "if (growth > s.room)", "if (growth >= s.room)"),
+    ("relative", "credit >= 2", "credit >= 3"),
+    ("relative", "extra = 3 - best", "extra = 2 - best"),
+    ("relative", "saved >= best", "saved > best"),
+    ("runs", "width == last_width && above + 1 == prefix", "width == last_width"),
+    ("runs", "if (cost <= best)", "if (cost < best)"),
 ]
 
 

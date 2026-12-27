@@ -1,6 +1,6 @@
 #pragma once
 
-#include <sketch/runs.hpp>
+#include <sketch/certificate.hpp>
 
 namespace sketch::detail {
 
@@ -78,7 +78,7 @@ inline UploadPlan frontier_plan(std::span<const DirtyRow> rows, std::uint32_t fe
 namespace sketch {
 
 inline UploadPlan plan_frontier(std::span<const DirtyRow> rows, std::uint32_t fee) {
-    return detail::run_plan(rows, fee, [](auto, auto, auto, auto) {});
+    return detail::certified_plan(rows, fee);
 }
 
 }

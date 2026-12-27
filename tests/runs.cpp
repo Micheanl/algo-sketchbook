@@ -92,6 +92,9 @@ std::size_t check(Input rows, std::uint32_t fee) {
     CHECK(fee == 0 || next == rows.size());
     auto ignore = [](auto, auto, auto, auto) {};
     using Options = sketch::detail::RunOptions;
+    next = 0;
+    CHECK(sketch::detail::run_plan<Options{.short_record = true, .flat_tie = true}>(
+              rows, fee, inspect) == expected);
     CHECK(sketch::detail::run_plan<Options{.group = false}>(rows, fee, ignore) == expected);
     CHECK(sketch::detail::run_plan<Options{.records = false}>(rows, fee, ignore) == expected);
     CHECK(sketch::detail::run_plan<Options{.stack = false}>(rows, fee, ignore) == expected);
