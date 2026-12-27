@@ -18,31 +18,24 @@ struct Pixel {
 };
 
 inline std::vector<Pixel> line(Pixel a, Pixel b) {
-    // 两头换着画也得经过同一个像素，半格的位置尤其容易选错。
-    const bool reverse = a.x > b.x;
-    if (reverse) std::swap(a, b);
-
-    const auto dx = std::int64_t{b.x} - a.x;
-    const auto dy = std::abs(std::int64_t{b.y} - a.y);
-    const int step_y = a.y < b.y ? 1 : -1;
-    auto error = dx - dy;
-
-    std::vector<Pixel> pixels;
-    pixels.reserve(static_cast<std::size_t>(std::max(dx, dy) + 1));
-    for (;;) {
-        pixels.push_back(a);
-        if (a == b) break;
-        const auto twice = 2 * error;
-        if (twice >= -dy) {
-            error -= dy;
-            ++a.x;
-        }
-        if (twice <= dx) {
-            error += dx;
-            a.y += step_y;
-        }
+    const auto dx = std::abs(std::int64_t{b.x} - a.x), dy = std::abs(std::int64_t{b.y} - a.y);
+    const int sx = a.x < b.x ? 1 : -1, sy = a.y < b.y ? 1 : -1;
+    // 正着画和倒着画要选中同一个点。刚好半格时，往左走就少算一点。
+    auto error = (std::max(dx, dy) - (a.x > b.x)) / 2;
+    std::vector<Pixel> pixels(static_cast<std::size_t>(std::max(dx, dy)) + 1);
+    pixels[0] = a;
+    for (std::size_t i = 1; i < pixels.size(); ++i) {
+        error += std::min(dx, dy);
+        if (error >= std::max(dx, dy)) {
+            error -= std::max(dx, dy);
+            a.x += sx;
+            a.y += sy;
+        } else if (dx > dy)
+            a.x += sx;
+        else
+            a.y += sy;
+        pixels[i] = a;
     }
-    if (reverse) std::ranges::reverse(pixels);
     return pixels;
 }
 

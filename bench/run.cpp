@@ -45,11 +45,11 @@ void sequences(std::mt19937& rng) {
 void raster() {
     auto lines = [](auto name, Pixel a, Pixel b) {
         const auto reference = baseline::line(a, b);
-        CHECK(reference == line(a, b) && reference == baseline::dda(a, b));
+        CHECK(reference == line(a, b) && reference == baseline::bresenham(a, b));
         CHECK(reference == baseline::branchless(a, b) && reference == baseline::batch(a, b));
         measure(name, {{"interpolate", [&] { keep(baseline::line(a, b)); }},
-                       {"bresenham", [&] { keep(line(a, b)); }},
-                       {"dda", [&] { keep(baseline::dda(a, b)); }},
+                       {"bresenham", [&] { keep(baseline::bresenham(a, b)); }},
+                       {"dda", [&] { keep(line(a, b)); }},
                        {"branchless", [&] { keep(baseline::branchless(a, b)); }},
                        {"fixed", [&] { keep(baseline::batch(a, b)); }}});
     };

@@ -102,8 +102,10 @@ void check_flattening(auto approximate) {
     CHECK(approximate(backtrack, 0.01).size() > 2);
     CHECK(approximate(arch, 0.1).size() < approximate(arch, 0.01).size());
 
-    for (Cubic c : {line, point, backtrack, arch, loop}) {
-        for (double tolerance : {0.5, 0.01, 0.001}) {
+    constexpr Cubic s_curve{{0, 0}, {0, 800}, {1000, -800}, {1000, 0}};
+    constexpr Cubic straight{{0, 0}, {1, 1}, {10, 10}, {1000, 1000}};
+    for (Cubic c : {line, point, backtrack, arch, loop, s_curve, straight}) {
+        for (double tolerance : {0.5, 0.1, 0.01, 0.001}) {
             const auto vertices = approximate(c, tolerance);
             CHECK(vertices.size() >= 2);
             CHECK(vertices.front() == c.p0);

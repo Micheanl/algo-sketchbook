@@ -63,7 +63,8 @@ void compare(Grid map, Pixel a, Pixel b, Penalty fee) {
     const auto best = cost(route(map, a, b, fee));
     CHECK(best == cost(baseline::route(map, a, b, fee)));
     CHECK(best == cost(baseline::two_axes(map, a, b, fee)));
-    if (map.size() == 3) CHECK(best == brute_force(map, fee));
+    if (map.size() == 3 && map.front().size() == 3 && a == Pixel{0, 0} && b == Pixel{2, 2})
+        CHECK(best == brute_force(map, fee));
 }
 
 int main() {
@@ -91,6 +92,7 @@ int main() {
     invalid(alley, {2, 1});
     invalid(alley, {-1, 0});
     invalid(alley, {}, {1, -1});
+    invalid(alley, {}, {-1, 1});
 
     for (int mask = 0; mask < 128; ++mask) {
         Board map(3, "...");

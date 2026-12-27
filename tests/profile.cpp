@@ -16,7 +16,7 @@ void check_profile(std::span<const int> samples, int tolerance) {
         CHECK(result[i - 1] < result[i]);
         CHECK(baseline::fits(samples, result[i - 1], result[i], tolerance));
     }
-    CHECK(sketch::simplify(samples, tolerance + 1).size() <= result.size());
+    if (tolerance < INT_MAX) CHECK(sketch::simplify(samples, tolerance + 1).size() <= result.size());
 }
 
 void enumerate(std::vector<int>& samples) {
@@ -33,6 +33,7 @@ int main() {
     const int dip[]{0, 1, -1, 0};
     CHECK(sketch::simplify(dip, 1) == Indices{0, 3});
     const int limits[]{INT_MIN, INT_MAX, INT_MIN, INT_MAX};
+    check_profile(limits, INT_MAX);
     CHECK(sketch::simplify(limits, INT_MAX) == Indices{0, 1, 2, 3});
     CHECK(sketch::simplify({}, 0).empty());
     try {

@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
-#include <numeric>
 #include <optional>
 #include <stdexcept>
 #include <vector>
@@ -93,7 +92,10 @@ inline void check_curve(Cubic c, double tolerance) {
 
 inline constexpr int max_curve_depth = 20;
 
-inline Point midpoint(Point a, Point b) { return {std::midpoint(a.x, b.x), std::midpoint(a.y, b.y)}; }
+inline Point midpoint(Point a, Point b) {
+    // 前面已经查过坐标范围了，这里直接相加也不会溢出。
+    return {(a.x + b.x) * 0.5, (a.y + b.y) * 0.5};
+}
 
 inline double distance_to_segment(Point p, Point a, Point b) {
     const double dx = b.x - a.x;
@@ -106,7 +108,9 @@ inline double distance_to_segment(Point p, Point a, Point b) {
     if ((p.x - b.x) * dx + (p.y - b.y) * dy >= 0) {
         return std::hypot(p.x - b.x, p.y - b.y);
     }
-    return std::abs(dx * py - dy * px) / std::hypot(dx, dy);
+    const double squared = dx * dx + dy * dy;
+    const double length = squared > 0 ? std::sqrt(squared) : std::hypot(dx, dy);
+    return std::abs(dx * py - dy * px) / length;
 }
 
 }

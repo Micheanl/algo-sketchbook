@@ -28,45 +28,58 @@ inline LineSteps line_steps(sketch::Pixel a, sketch::Pixel b) {
     return {dy, dx, bias, y, x};
 }
 
-template <bool Branchless> inline std::vector<sketch::Pixel> walk(sketch::Pixel a, sketch::Pixel b) {
-    const auto [major, minor, bias, advance, carry] = line_steps(a, b);
+}
+
+inline std::vector<sketch::Pixel> bresenham(sketch::Pixel a, sketch::Pixel b) {
+    // 两头换着画也得经过同一个像素，半格的位置尤其容易选错。
+    const bool reverse = a.x > b.x;
+    if (reverse) std::swap(a, b);
+
+    const auto dx = std::int64_t{b.x} - a.x;
+    const auto dy = std::abs(std::int64_t{b.y} - a.y);
+    const int step_y = a.y < b.y ? 1 : -1;
+    auto error = dx - dy;
+
+    std::vector<sketch::Pixel> pixels;
+    pixels.reserve(static_cast<std::size_t>(std::max(dx, dy) + 1));
+    for (;;) {
+        pixels.push_back(a);
+        if (a == b) break;
+        const auto twice = 2 * error;
+        if (twice >= -dy) {
+            error -= dy;
+            ++a.x;
+        }
+        if (twice <= dx) {
+            error += dx;
+            a.y += step_y;
+        }
+    }
+    if (reverse) std::ranges::reverse(pixels);
+    return pixels;
+}
+
+inline std::vector<sketch::Pixel> branchless(sketch::Pixel a, sketch::Pixel b) {
+    const auto [major, minor, bias, advance, carry] = detail::line_steps(a, b);
     std::vector<sketch::Pixel> pixels(static_cast<std::size_t>(major) + 1);
     pixels[0] = a;
     auto error = bias;
     for (std::size_t i = 1; i < pixels.size(); ++i) {
-        a.x += advance.x;
-        a.y += advance.y;
         error += minor;
-        if constexpr (Branchless) {
-            const int take = error >= major;
-            error -= take * major;
-            a.x += take * carry.x;
-            a.y += take * carry.y;
-        } else if (error >= major) {
-            error -= major;
-            a.x += carry.x;
-            a.y += carry.y;
-        }
+        const int take = error >= major;
+        error -= take * major;
+        a.x += advance.x + take * carry.x;
+        a.y += advance.y + take * carry.y;
         pixels[i] = a;
     }
     return pixels;
 }
 
-}
-
-inline std::vector<sketch::Pixel> dda(sketch::Pixel a, sketch::Pixel b) {
-    return detail::walk<false>(a, b);
-}
-
-inline std::vector<sketch::Pixel> branchless(sketch::Pixel a, sketch::Pixel b) {
-    return detail::walk<true>(a, b);
-}
-
 inline std::vector<sketch::Pixel> batch(sketch::Pixel a, sketch::Pixel b) {
     const auto [major, minor, bias, advance, carry] = detail::line_steps(a, b);
-    if (major == 0 || major > 65'535) return dda(a, b);
+    if (major == 0 || major > 65'535) return sketch::line(a, b);
 
-    // 定点步幅和初值向上取整，总误差小于 (major + 1) / 2^32，不足 1 / major。
+    // 每步多算不到 1 / 2^32，走完这段也差不到下一个像素。
     const auto fixed = [major](std::int64_t n) { return ((n << 32) + major - 1) / major; };
     const auto stride = fixed(minor);
     auto phase = fixed(bias);

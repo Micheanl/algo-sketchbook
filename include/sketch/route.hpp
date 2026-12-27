@@ -51,6 +51,8 @@ inline std::optional<Route> search(Grid rows, Pixel start, Pixel goal, Penalty f
     if (!inside(start) || !inside(goal) || wall(start) || wall(goal))
         throw std::invalid_argument("endpoint outside free space");
 
+    if (start == goal) return Route{0, {start}};
+
     auto near_wall = [&](Pixel p) {
         return std::ranges::any_of(steps, [&](Pixel step) {
             const Pixel q{p.x + step.x, p.y + step.y};

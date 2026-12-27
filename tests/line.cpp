@@ -8,7 +8,7 @@ using sketch::Pixel;
 
 void check_line(Pixel a, Pixel b) {
     const auto expected = sketch::line(a, b);
-    CHECK(baseline::dda(a, b) == expected);
+    CHECK(baseline::bresenham(a, b) == expected);
     CHECK(baseline::branchless(a, b) == expected);
     CHECK(baseline::batch(a, b) == expected);
 }
