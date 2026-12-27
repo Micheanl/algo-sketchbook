@@ -1,4 +1,5 @@
 #include <sketch/regular.hpp>
+#include <sketch/frontier.hpp>
 #include "../bench/stairs.hpp"
 #include "../bench/upload.hpp"
 #include "check.hpp"
@@ -78,7 +79,9 @@ void enumerate(Rows& rows) {
     for (unsigned fee = 0; fee <= 6; ++fee) {
         const bool certified = certify_separate(rows, fee);
         CHECK(certified == all_suffixes(rows, fee));
-        if (certified) CHECK(baseline::quadratic(rows, fee).starts.size() == rows.size());
+        const auto reference = baseline::quadratic(rows, fee);
+        if (certified) CHECK(reference.starts.size() == rows.size());
+        CHECK(sketch::plan_frontier(rows, fee) == reference);
     }
     if (rows.size() == 5) return;
     const auto first = rows.empty() ? 0 : rows.back().y + 1;

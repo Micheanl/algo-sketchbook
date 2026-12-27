@@ -17,6 +17,7 @@ bool compare(const Rows& rows) {
     const auto short_plan = sketch::detail::short_plan(rows);
     if (short_plan) CHECK(*short_plan == expected);
     CHECK(sketch::detail::relative_runs(rows) == expected);
+    CHECK(sketch::detail::certified_plan(rows, 3) == expected);
     CHECK(sketch::plan_frontier(rows, 3) == expected);
     return short_plan.has_value();
 }
@@ -37,6 +38,7 @@ void enumerate(Rows& rows) {
 
 void check_cuts() {
     const Rows apart{{0, 0, 1}, {1, 2, 3}, {2, 6, 7}};
+    CHECK(sketch::detail::certified_plan(apart, 1) == sketch::UploadPlan{6, {0, 1, 2}});
     CHECK(sketch::plan_frontier(apart, 1) == sketch::UploadPlan{6, {0, 1, 2}});
     const Rows tied{{0, 0, 1}, {4, 0, 1}, {8, 0, 1}, {12, 0, 1}};
     CHECK(compare(tied));

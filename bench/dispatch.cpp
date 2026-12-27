@@ -18,6 +18,7 @@ using Solver = UploadPlan (*)(Input, std::uint32_t);
 template <Options mode> UploadPlan scan(Input rows, std::uint32_t fee) {
     return detail::run_plan<mode>(rows, fee, [](auto, auto, auto, auto) {});
 }
+#ifndef RETIME
 UploadPlan relative(Input rows, std::uint32_t fee) {
     return fee == 3 ? detail::relative_runs(rows) : scan<Options{}>(rows, fee);
 }
@@ -27,6 +28,8 @@ UploadPlan pairs(Input rows, std::uint32_t fee) {
         if (auto plan = detail::short_plan(rows)) return std::move(*plan);
     return relative(rows, fee);
 }
+
+#endif
 
 void profile(std::string_view name, Batch batch, std::uint32_t fee) {
     std::size_t runs = 0, rows = 0, h = 0, r = 0, eligible = 0, same = 0, drops = 0, linear = 0,
@@ -98,6 +101,12 @@ void compare(std::string_view name, Batch inputs, std::uint32_t fee, bool counts
                          for (auto& rows : inputs) keep(solver(rows, fee));
                      }};
     };
+#ifdef RETIME
+    measure(name, {trial("history", plan_uploads), trial("grouped_h", scan<Options{.records = false}>),
+                   trial("old_r", scan<Options{}>), trial("frozen", detail::certified_plan),
+                   trial("tiny", detail::adaptive_plan<true, false>),
+                   trial("detect", detail::adaptive_plan<false, true>), trial("final", plan_frontier)});
+#else
     measure(name,
             {trial("history", plan_uploads), trial("grouped_h", scan<Options{.records = false}>),
              trial("old_r", scan<Options{}>), trial("same_space", scan<Options{.equal_space = true}>),
@@ -105,7 +114,9 @@ void compare(std::string_view name, Batch inputs, std::uint32_t fee, bool counts
              trial("ties", scan<Options{.flat_tie = true}>),
              trial("simple", scan<Options{.short_record = true, .flat_tie = true}>),
              trial("small_h", scan<Options{.records = false, .flat_tie = true}>),
-             trial("relative", relative), trial("pairs", pairs), trial("adaptive", plan_frontier)});
+             trial("relative", relative), trial("pairs", pairs),
+             trial("adaptive", detail::certified_plan)});
+#endif
 }
 
 }

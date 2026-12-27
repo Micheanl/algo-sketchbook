@@ -63,6 +63,8 @@ changes = [
     ("relative", "saved >= best", "saved > best"),
     ("runs", "width == last_width && above + 1 == prefix", "width == last_width"),
     ("runs", "if (cost <= best)", "if (cost < best)"),
+    ("adaptive", "dp[i] + area + fee < best", "dp[i] + area + fee <= best"),
+    ("adaptive", "if (dp[i] + area >= best)", "if (dp[i] + area + fee >= best)"),
 ]
 
 

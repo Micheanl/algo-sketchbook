@@ -22,13 +22,18 @@ struct UploadPlan {
 
 namespace detail {
 
-inline void check_rows(std::span<const DirtyRow> rows) {
-    int last = -1;
+inline bool check_rows(std::span<const DirtyRow> rows) {
+    int last = -1, left = -1, right = -1;
+    bool repeat = false;
     for (auto [y, l, r] : rows) {
         if (y <= last || y > 1'000'000'000 || l < 0 || l >= r || r > 1'000'000'000)
             throw std::invalid_argument("invalid or unordered dirty row");
+        repeat |= (l == left) & (r == right);
+        left = l;
+        right = r;
         last = y;
     }
+    return repeat;
 }
 
 inline UploadPlan reconstruct(std::uint64_t cost, std::span<const std::size_t> parent) {

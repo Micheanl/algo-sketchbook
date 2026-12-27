@@ -9,9 +9,8 @@ struct RelativeStart {
     std::int8_t saved, room;
 };
 
-inline UploadPlan relative_runs(DirtyInput rows) {
+template <bool group> inline UploadPlan relative_scan(DirtyInput rows) {
     if (rows.size() > 1'000'000'001) throw std::invalid_argument("too many rows");
-    check_rows(rows);
     const int n = static_cast<int>(rows.size());
     const auto* data = rows.data();
     std::array<RelativeStart, 4> old;
@@ -22,9 +21,10 @@ inline UploadPlan relative_runs(DirtyInput rows) {
     for (int j = 0; j < n;) {
         const auto [y, l, r] = data[j];
         int end = j + 1;
-        while (end < n && data[end].y == data[end - 1].y + 1 && data[end].left == l &&
-               data[end].right == r)
-            ++end;
+        if constexpr (group)
+            while (end < n && data[end].y == data[end - 1].y + 1 && data[end].left == l &&
+                   data[end].right == r)
+                ++end;
         const int w = r - l, len = end - j;
         int best = 0, start = j, used = 0, last_width = 0;
         auto accept = [&](int index, int left, int right, std::int64_t credit, bool room) {
@@ -79,5 +79,10 @@ inline UploadPlan relative_runs(DirtyInput rows) {
     }
     std::ranges::reverse(out.starts);
     return out;
+}
+
+inline UploadPlan relative_runs(DirtyInput rows) {
+    check_rows(rows);
+    return relative_scan<true>(rows);
 }
 }
