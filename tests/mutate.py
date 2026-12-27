@@ -38,6 +38,10 @@ changes = [
     ("upload", "width > s.limit || ", ""),
     ("upload", "(prefix - s.prefix - 1)", "(prefix - s.prefix)"),
     ("upload", "width * gap >=", "width * gap >"),
+    ("frontier", "earlier.limit >= s.limit", "earlier.limit > s.limit"),
+    ("frontier", "(best - s.prefix - 1)", "(best - s.prefix)"),
+    ("frontier", "if (y != rows[j - 1].y + 1)", "if (false)"),
+    ("frontier", "s.limit < width", "s.limit <= width"),
 ]
 
 
