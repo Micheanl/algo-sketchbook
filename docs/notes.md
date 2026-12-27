@@ -6,7 +6,7 @@
 
 Each move costs one. Add the turn penalty on a direction change and the wall penalty on entering a shaded cell. The first step has no turn charge. The start costs nothing and the goal is charged like any other destination.
 
-The [example](../README.md) has a straight route of cost `6 + 3w` and a detour of cost `8 + 2t`. With a turn penalty of 2, the detour wins as soon as the wall penalty exceeds 2. Raise the turn penalty to 4 while keeping the wall penalty at 3 and the straight line wins again, 15 to 16.
+The [example](#try-a-route) has a straight route of cost `6 + 3w` and a detour of cost `8 + 2t`. With a turn penalty of 2, the detour wins as soon as the wall penalty exceeds 2. Raise the turn penalty to 4 while keeping the wall penalty at 3 and the straight line wins again, 15 to 16.
 
 ### Why two states per cell suffice
 
@@ -69,3 +69,27 @@ The comparisons use integer cross products. With 32-bit samples, a nonnegative 3
 On Linux, run `python3 tests/mutate.py` from the repository root. It compiles temporary copies, verifies the original tests, then makes one change at a time. A failed build or timeout does not count as detection. Each changed program must fail a test assertion.
 
 The first pass missed a removed height check because only triangle width was tested. The suite now checks both axes at and beyond the limit. All 12 selected changes trigger an assertion. That result applies to this particular set of changes.
+
+## Try a route
+
+```cpp
+#include <sketch/route.hpp>
+
+int main() {
+    const std::string map[]{".......", "..###..", ".......", ".......", "......."};
+    auto path = sketch::route(map, {0, 2}, {6, 2}, {.turn = 2, .wall = 3});
+    return path && path->cost == 12 ? 0 : 1;
+}
+```
+
+## Build and test
+
+From the project root, use CMake 3.30 or newer and a C++26 toolchain. The tests use `std::inplace_vector`. The recorded runs used GCC 16 and Clang 23 with libstdc++ 16.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+The library is header-only. Add `include/` to the compiler's search path or link the CMake target `sketch`. The benchmarks are separate targets.
