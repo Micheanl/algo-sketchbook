@@ -102,3 +102,5 @@ ctest --test-dir build --output-on-failure
 ```
 
 The library is header-only. Add `include/` to the compiler's search path or link the CMake target `sketch`. The benchmarks are separate targets.
+
+Run `python3 tests/snippets.py` to syntax-check each C++ example independently. Set `CXX` to select a compiler.

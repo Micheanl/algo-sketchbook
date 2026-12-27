@@ -3,10 +3,14 @@
 [ConvexHull](../include/sketch/hull.hpp) builds the boundary once. Both queries reuse it.
 
 ```cpp
-const sketch::Pixel points[]{{0, 0}, {4, 0}, {4, 4}, {0, 4}, {1, 1}};
-const sketch::ConvexHull hull(points);
-const auto diameter = hull.farthest_pair();
-const bool on_or_inside = hull.contains({4, 3});
+#include <sketch/hull.hpp>
+
+int main() {
+    const sketch::Pixel points[]{{0, 0}, {4, 0}, {4, 4}, {0, 4}, {1, 1}};
+    const sketch::ConvexHull hull(points);
+    const auto diameter = hull.farthest_pair();
+    return diameter && diameter->squared == 32 && hull.contains({4, 3}) ? 0 : 1;
+}
 ```
 
 Coordinates must lie in [−10⁹, 10⁹] on both axes. Construction and queries throw
