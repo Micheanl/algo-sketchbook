@@ -22,6 +22,16 @@ Rows must have strictly increasing y and satisfy `0 <= y <= 10^9` and `0 <= left
 
 Write D[s] for the best cost before row s. At row j the width of the box starting at s is W(s,j). For a later start t, the older box pays at least `(y[t] − y[s]) × W(s,j)` extra area, even after appending more rows. When that covers `D[t] − D[s]`, discard s permanently. Remembering the smallest allowable width across previous comparisons takes one integer per live start.
 
-With integer coordinates and fee F, at most 2F + 1 starts survive a row. The eight-row input above reaches seven. The proof, assumptions and counterexamples are in the [paper](../paper/ordered-updates.pdf). Recovering all groups uses O(n) predecessor storage.
+For this one-sided rule with integer coordinates and a nonnegative integer fee F, at most 2F + 1 starts survive a row. The eight-row input above reaches seven. The proof, assumptions and counterexamples are in the [paper](../paper/ordered-updates.pdf). Recovering all groups uses O(n) predecessor storage.
 
 The [test](../tests/upload.cpp) enumerates cut masks independently and checks the number of surviving candidates at each prefix. The [comparisons](../bench/upload.hpp) include a quadratic scan, standard PELT, a variant that accounts for gaps and a width test using just the current competitor.
+
+## Which starts could still win?
+
+[The second planner](../include/sketch/frontier.hpp) exposes `sketch::plan_frontier(rows, fee)` with the same return type. It first finishes the current optimum. A future rectangle can start just below the current row, so each old start must also beat this next cut. If the next real row arrives later, the comparison uses the actual gap.
+
+For each remaining start keep the largest integer width at which it beats every later cut. Suffix intervals are nested. Equal-width intervals coincide and will always expand together. Within each such group discard a start when an earlier start already allows at least as large a width.
+
+At F = 3 the original planner can retain seven starts and this version at most four. Both bounds are attainable. The new rule is exact for which old starts can win after some nonempty continuation on an unrestricted integer grid. On a finite canvas it may keep extras, but it still returns the correct optimal partition. The number of retained starts is not a lower bound on the memory needed by every solver.
+
+The [state checks](../tests/frontier.cpp) compare all retained indices and width limits against a direct evaluation. [A second test](../tests/witness.cpp) constructs a different future for every retained start. See the [experiments](../bench/frontier.md), [literature review](literature.md) and [English paper](../paper/ordered-updates-en.pdf).

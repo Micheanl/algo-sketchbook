@@ -1,6 +1,6 @@
 # Benchmark notes
 
-[Graphics benchmarks](graphics.md) · [Ordered rectangle updates](../paper/ordered-updates.pdf)
+[Graphics benchmarks](graphics.md) · [Ordered rectangle updates](frontier.md)
 
 A route across an open 160 × 160 grid takes about 19 µs with A* and 7.36 ms with four-direction Dijkstra on GCC. Put walls on roughly one in five cells and the ratio drops from 381× to 1.78×. A straight shot to the goal is a particularly favorable case for the heuristic.
 
