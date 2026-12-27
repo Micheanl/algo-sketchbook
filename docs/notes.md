@@ -77,7 +77,7 @@ The comparisons use integer cross products. With 32-bit samples, a nonnegative 3
 
 On Linux, run `python3 tests/mutate.py` from the repository root. It compiles temporary copies, verifies the original tests, then makes one change at a time. A failed build or timeout does not count as detection. Each changed program must fail a test assertion.
 
-The first pass missed a removed height check because only triangle width was tested. The suite now checks both axes at and beyond the limit. All 39 selected changes trigger an assertion. That result applies to this particular set of changes.
+The first pass missed a removed height check because only triangle width was tested. The suite now checks both axes at and beyond the limit. All 59 selected changes trigger an assertion. That result applies to this particular set of changes.
 
 ## Try a route
 

@@ -39,3 +39,15 @@ The public planner now computes the same solution [one run at a time](../include
 A run requires equal left and right edges **and** consecutive y coordinates. At a positive fee a cut between duplicates can be moved to reduce area, remove a rectangle or choose a later tie. This rule also benefits one-sided pruning. See the [paired benchmarks](../bench/replay.md) and [prefix checks](../tests/runs.cpp).
 
 The [state checks](../tests/frontier.cpp) compare all retained indices and width limits against a direct evaluation. [A second test](../tests/witness.cpp) constructs a different future for every retained start. See the [experiments](../bench/frontier.md), [literature review](literature.md) and [English paper](../paper/ordered-updates-en.pdf).
+
+## Choosing a plan for changing spans
+
+The current `plan_frontier` returns the same public result. It does not build a per-row state log. The previous run scan remains available to the tests and comparison harness.
+
+- For up to 24 rows, a backward DP stops once the area of a suffix plus the optimal preceding cost already meets the best price. Earlier starts cannot beat the incumbent, and the incumbent has the later cut.
+- [Regular motion](../include/sketch/regular.hpp) permits balanced block lengths. With fixed vertical spacing this requires constant-width translation. On consecutive rows the two edges may have different constant velocities.
+- At fee three, the [short-group test](../include/sketch/certificate.hpp) tries one or two rows and checks a lower bound for all longer alternatives. A failed test triggers one [two-sided scan with relative costs](../include/sketch/relative.hpp) of the original input. No output from the trial is reused.
+- At other positive fees an independent sufficient condition can certify a singleton plan. Each singleton pays the fee. Otherwise the general two-sided solver handles the complete input. In the fixed-capacity case through fee 256, equation (13) with L = 64 gives at most 95 old starts plus one provisional slot. Above that fee the list grows dynamically.
+- For larger fees the [monotone scan](../include/sketch/monotone.hpp) can discard all starts before the previous optimum if the horizontal boundaries move in the same direction and the trailing edge advances strictly. Reflection covers the opposite direction.
+
+[Changing-span results and limitations](../bench/dispatch.md) include accelerated cases, the original comparisons and the subsequent tuning runs.

@@ -1,5 +1,7 @@
 # Why a shorter list took longer
 
+This page describes the earlier run solver. See [the changing-span study](dispatch.md) for the current implementation.
+
 The [earlier experiment](frontier.md) counted the states **left after pruning**. The old two-pass code had to visit many more states to produce that list. The [new implementation](../include/sketch/runs.hpp) works on runs of identical adjacent rows and delays a comparison until the following run starts. It returns the same cost and the same ordered cut indices. See the proofs in the [English](../paper/ordered-updates-en.pdf) or [Chinese](../paper/ordered-updates.pdf) manuscript.
 
 ## Count the work before timing it
