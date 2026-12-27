@@ -145,7 +145,7 @@ inline double distance_to_segment(Point p, Point a, Point b) {
         return std::nullopt;
     }
     if (leave - enter <= std::sqrt(std::numeric_limits<double>::epsilon())) {
-        // 线太长、框太小，两个交点算出来的进度可能都成了 0.5。
+        // 线太长，框太小，两个交点算出来的进度可能都成了 0.5。
         return detail::clip_narrow(s, box);
     }
     auto at = [&](double t) -> Point {

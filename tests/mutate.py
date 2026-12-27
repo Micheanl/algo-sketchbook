@@ -21,6 +21,23 @@ changes = [
     ("curves", "leave - enter <= ", "leave - enter < -"),
     ("route", "id != root && id % headings != heading", "id % headings != heading"),
     ("route", "fee.wall && near_wall(q)", "fee.wall && near_wall(p)"),
+    ("image", "sum + count / 2", "sum"),
+    ("image", "score > best.score", "score >= best.score"),
+    ("image", "all - border_fee", "all + border_fee"),
+    ("distance", " + (numerator % denominator > 0)", ""),
+    ("distance", "offset < nearest", "offset <= nearest"),
+    ("hull", "v.back(), p) <= 0", "v.back(), p) < 0"),
+    ("hull", "std::pair{key(a), key(b)} < std::pair", "std::pair{key(a), key(b)} > std::pair"),
+    ("hull", "return turn(v[lo], v[hi], p) >= 0;", "return turn(v[lo], v[hi], p) > 0;"),
+    ("rays", "if (enter > leave)", "if (enter >= leave)"),
+    ("rays", "u + v > area", "u + v >= area"),
+    ("rays", "best && enter > best->hit.t", "best && enter >= best->hit.t"),
+    ("ridge", "i - queue[head].step > radius", "i - queue[head].step >= radius"),
+    ("ridge", "queue[tail - 1].value <= value", "queue[tail - 1].value < value"),
+    ("ridge", "score > row[x]", "score >= row[x]"),
+    ("upload", "width > s.limit || ", ""),
+    ("upload", "(prefix - s.prefix - 1)", "(prefix - s.prefix)"),
+    ("upload", "width * gap >=", "width * gap >"),
 ]
 
 

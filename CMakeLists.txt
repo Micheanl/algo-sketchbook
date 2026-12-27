@@ -26,9 +26,28 @@ if(BUILD_TESTING)
     sketch_test(line)
     sketch_test(curves)
     sketch_test(route)
+    sketch_test(hull)
+    sketch_test(rays)
+    sketch_test(distance)
+    sketch_test(image)
+    sketch_test(ridge)
+    sketch_test(upload)
 endif()
 
+add_executable(upload_stats EXCLUDE_FROM_ALL bench/upload_stats.cpp)
+target_link_libraries(upload_stats PRIVATE sketch)
+
+add_library(graphics_trials OBJECT EXCLUDE_FROM_ALL
+    bench/graphics.cpp bench/hull.cpp bench/rays.cpp bench/distance.cpp
+    bench/image.cpp bench/ridge.cpp bench/upload.cpp)
+target_link_libraries(graphics_trials PRIVATE sketch)
+set_property(TARGET graphics_trials PROPERTY INTERPROCEDURAL_OPTIMIZATION OFF)
+
 foreach(metric time heap)
+    add_executable(graphics_${metric} EXCLUDE_FROM_ALL bench/${metric}.cpp)
+    target_link_libraries(graphics_${metric} PRIVATE graphics_trials)
+    set_property(TARGET graphics_${metric} PROPERTY INTERPROCEDURAL_OPTIMIZATION OFF)
+
     add_executable(bench_${metric} EXCLUDE_FROM_ALL bench/run.cpp bench/${metric}.cpp)
     target_link_libraries(bench_${metric} PRIVATE sketch)
     set_property(TARGET bench_${metric} PROPERTY INTERPROCEDURAL_OPTIMIZATION OFF)

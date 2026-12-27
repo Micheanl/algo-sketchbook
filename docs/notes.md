@@ -1,5 +1,14 @@
 # What the tests check
 
+## Graphics exercises
+
+- [Convex hulls, diameter and point queries](hull.md)
+- [Ray intersections and mesh traversal](rays.md)
+- [Distance fields and brush placement](distance.md)
+- [Box blur and crop scoring](image.md)
+- [Bright ridge tracking](ridge.md)
+- [Grouping changed rows](upload.md)
+
 ## When does a detour pay off?
 
 [Grid routing](../include/sketch/route.hpp) allows four moves. A `#` blocks the cell. All other characters are walkable. An orthogonal neighbor of a wall counts as shaded, even if it touches several walls. The outside of the map is empty for this calculation.
@@ -68,7 +77,7 @@ The comparisons use integer cross products. With 32-bit samples, a nonnegative 3
 
 On Linux, run `python3 tests/mutate.py` from the repository root. It compiles temporary copies, verifies the original tests, then makes one change at a time. A failed build or timeout does not count as detection. Each changed program must fail a test assertion.
 
-The first pass missed a removed height check because only triangle width was tested. The suite now checks both axes at and beyond the limit. All 12 selected changes trigger an assertion. That result applies to this particular set of changes.
+The first pass missed a removed height check because only triangle width was tested. The suite now checks both axes at and beyond the limit. All 29 selected changes trigger an assertion. That result applies to this particular set of changes.
 
 ## Try a route
 
