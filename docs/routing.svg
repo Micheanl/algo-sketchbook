@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 344" width="960" height="344" role="img">
+  <title>Routing with and without a wall penalty</title>
+  <desc>Two identical grids. The left path crosses three shaded cells. The right path turns twice to avoid them.</desc>
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#525252"/>
+      <path d="M-1 1L1-1M0 10L10 0M9 11L11 9" stroke="#a3a3a3" stroke-width="2"/>
+    </pattern>
+    <g id="map">
+      <rect width="392" height="280" fill="#fafafa"/>
+      <path fill="#dddddd" d="M112 0h168v56H112z M56 56h56v56H56z M280 56h56v56h-56z M112 112h168v56H112z"/>
+      <path d="M0 0H392V280H0Z M56 0V280 M112 0V280 M168 0V280 M224 0V280 M280 0V280 M336 0V280 M0 56H392 M0 112H392 M0 168H392 M0 224H392" fill="none" stroke="#c5c5c5" stroke-width="1.5"/>
+      <path d="M116 60h48v48h-48z M172 60h48v48h-48z M228 60h48v48h-48z" fill="url(#hatch)"/>
+    </g>
+  </defs>
+  <rect width="960" height="344" fill="#f5f5f5"/>
+  <path d="M480 32V312" stroke="#bbbbbb" stroke-width="2"/>
+  <g transform="translate(44 32)">
+    <use xlink:href="#map"/>
+    <path d="M28 140H364" stroke="#111111" stroke-width="8"/>
+    <path d="M16 128h24v24H16z M352 128h24v24h-24z" fill="#111111"/>
+  </g>
+  <g transform="translate(524 32)">
+    <use xlink:href="#map"/>
+    <path d="M28 140V196H364V140" fill="none" stroke="#111111" stroke-width="8"/>
+    <path d="M16 128h24v24H16z M352 128h24v24h-24z" fill="#111111"/>
+  </g>
+</svg>
