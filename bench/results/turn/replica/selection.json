@@ -1,0 +1,54 @@
+[
+  {
+    "name": "docker",
+    "demo": "LazyDocker dashboard",
+    "repository": "jesseduffield/lazydocker",
+    "revision": "596fd59df6b088bb1e38c5bb08cd4fbf28b3ebfb",
+    "license": "MIT",
+    "license_url": "https://github.com/jesseduffield/lazydocker/blob/596fd59df6b088bb1e38c5bb08cd4fbf28b3ebfb/LICENSE",
+    "context": "https://github.com/jesseduffield/lazydocker/blob/596fd59df6b088bb1e38c5bb08cd4fbf28b3ebfb/README.md",
+    "source": "https://github.com/jesseduffield/lazydocker/blob/596fd59df6b088bb1e38c5bb08cd4fbf28b3ebfb/docs/resources/demo3.gif",
+    "url": "https://raw.githubusercontent.com/jesseduffield/lazydocker/596fd59df6b088bb1e38c5bb08cd4fbf28b3ebfb/docs/resources/demo3.gif",
+    "api": "https://api.github.com/repos/jesseduffield/lazydocker/contents/docs/resources/demo3.gif?ref=596fd59df6b088bb1e38c5bb08cd4fbf28b3ebfb",
+    "sha256": "74034836caf209e7434969b7ae1d5de721a0f090cea551d073cd38fc4fc64d09"
+  },
+  {
+    "name": "chat",
+    "demo": "Bubble Tea chat",
+    "repository": "charmbracelet/bubbletea",
+    "revision": "5fa601554ac54b88b389c6a313866229d1f07bac",
+    "license": "MIT",
+    "license_url": "https://github.com/charmbracelet/bubbletea/blob/5fa601554ac54b88b389c6a313866229d1f07bac/LICENSE",
+    "context": "https://github.com/charmbracelet/bubbletea/blob/5fa601554ac54b88b389c6a313866229d1f07bac/examples/chat/README.md",
+    "source": "https://github.com/charmbracelet/bubbletea/blob/5fa601554ac54b88b389c6a313866229d1f07bac/examples/chat/chat.gif",
+    "url": "https://raw.githubusercontent.com/charmbracelet/bubbletea/5fa601554ac54b88b389c6a313866229d1f07bac/examples/chat/chat.gif",
+    "api": "https://api.github.com/repos/charmbracelet/bubbletea/contents/examples/chat/chat.gif?ref=5fa601554ac54b88b389c6a313866229d1f07bac",
+    "sha256": "c2ee5a01881e33851829c65d892f339b78c5180d2098286f9b184f2d6fd0f0e0"
+  },
+  {
+    "name": "commands",
+    "demo": "Avalonia commands",
+    "repository": "AvaloniaUI/Avalonia.Samples",
+    "revision": "662a89ff168d6167e75c9fb516e036ae970c40f9",
+    "license": "MIT",
+    "license_url": "https://github.com/AvaloniaUI/Avalonia.Samples/blob/662a89ff168d6167e75c9fb516e036ae970c40f9/LICENSE",
+    "context": "https://github.com/AvaloniaUI/Avalonia.Samples/blob/662a89ff168d6167e75c9fb516e036ae970c40f9/src/Avalonia.Samples/MVVM/CommandSample/README.adoc",
+    "source": "https://github.com/AvaloniaUI/Avalonia.Samples/blob/662a89ff168d6167e75c9fb516e036ae970c40f9/src/Avalonia.Samples/MVVM/CommandSample/_docs/command_sample_result.gif",
+    "url": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia.Samples/662a89ff168d6167e75c9fb516e036ae970c40f9/src/Avalonia.Samples/MVVM/CommandSample/_docs/command_sample_result.gif",
+    "api": "https://api.github.com/repos/AvaloniaUI/Avalonia.Samples/contents/src/Avalonia.Samples/MVVM/CommandSample/_docs/command_sample_result.gif?ref=662a89ff168d6167e75c9fb516e036ae970c40f9",
+    "sha256": "2d427a752f9e37141d153f328ac9adb8e036499c426318cccda39f51ffaa71a4"
+  },
+  {
+    "name": "platform",
+    "demo": "Flutter platform design",
+    "repository": "flutter/samples",
+    "revision": "6e54d9000b5d39be3e29c4938a248da570579347",
+    "license": "BSD-3-Clause and notices",
+    "license_url": "https://github.com/flutter/samples/blob/6e54d9000b5d39be3e29c4938a248da570579347/LICENSE",
+    "context": "https://github.com/flutter/samples/blob/6e54d9000b5d39be3e29c4938a248da570579347/platform_design/README.md",
+    "source": "https://github.com/flutter/samples/blob/6e54d9000b5d39be3e29c4938a248da570579347/platform_design/adaptive-overview.gif",
+    "url": "https://raw.githubusercontent.com/flutter/samples/6e54d9000b5d39be3e29c4938a248da570579347/platform_design/adaptive-overview.gif",
+    "api": "https://api.github.com/repos/flutter/samples/contents/platform_design/adaptive-overview.gif?ref=6e54d9000b5d39be3e29c4938a248da570579347",
+    "sha256": "918c56bf278e22ca18e8216e84ed4868fcb296ee0b486b7a10611c8f7e43f291"
+  }
+]

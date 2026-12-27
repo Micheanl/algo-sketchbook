@@ -51,3 +51,11 @@ The current `plan_frontier` returns the same public result. It does not build a 
 - For larger fees the [monotone scan](../include/sketch/monotone.hpp) can discard all starts before the previous optimum if the horizontal boundaries move in the same direction and the trailing edge advances strictly. Reflection covers the opposite direction.
 
 [Changing-span results and limitations](../bench/dispatch.md) include accelerated cases, the original comparisons and the subsequent tuning runs.
+
+## Turns and whole-frame updates
+
+The previous winner can be used for one step when extending the winning box grows each edge by the same amount as every earlier box. A [reverse search](../include/sketch/swing.hpp) checks this condition against the full remaining span. After a reversal the previous cut may lose to an older cut again. The permanent threshold needs one extra fee. [Two short counterexamples](../tests/swing.cpp) exercise the distinction.
+
+On long inputs with a repeated span among the first 16 records, the planner can [scan run starts backwards](../include/sketch/backward.hpp) for fees 1 to 3. Both trials have a work limit. If either gives up, the exact solver recomputes the plan from the original input. These shortcuts may allocate more heap to store prefix costs.
+
+The [two full-frame holdouts](../bench/turn.md) report the gains and losses separately. The turning shortcut ran on the synthetic shuttle. The recordings exercised the other paths.

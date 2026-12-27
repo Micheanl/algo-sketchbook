@@ -1,6 +1,6 @@
 # Benchmark notes
 
-[Changing spans and Clang](dispatch.md)
+[Reversals and whole-frame updates](turn.md) · [Changing spans and Clang](dispatch.md)
 
 [Graphics benchmarks](graphics.md) · [Ordered rectangle updates](frontier.md) · [Run optimization](replay.md)
 

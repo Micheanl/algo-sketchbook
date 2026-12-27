@@ -18,8 +18,8 @@ for records in (False, True):
             if w > cap or above >= dp[-1]:
                 continue
             c["eligible"] += 1
-            c["skip"] += w == cap
-            c["div"] += w != cap
+            c["skip"] += records and w == cap
+            c["div"] += not records or w != cap
             direct = (dp[-1] - dp[i] - 1) // h
             if direct != w + (dp[-1] - above - 1) // h:
                 raise ValueError("different quotients")
